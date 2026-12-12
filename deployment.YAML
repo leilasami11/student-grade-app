@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: student-grade-deployment
+  
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: student-grade-calculator
+
+  template:
+    metadata:
+      labels:
+        app: student-grade-calculator
+
+
+    spec:
+      containers:
+        - name: student-container
+          image: leilasamy/student-image:v1
+          ports:
+            - containerPort: 80            
